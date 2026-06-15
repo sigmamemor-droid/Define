@@ -1,0 +1,494 @@
+local main = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local up = Instance.new("TextButton")
+local down = Instance.new("TextButton")
+local onof = Instance.new("TextButton")
+local TextLabel = Instance.new("TextLabel")
+local plus = Instance.new("TextButton")
+local speed = Instance.new("TextLabel")
+local mine = Instance.new("TextButton")
+local closebutton = Instance.new("TextButton")
+local mini = Instance.new("TextButton")
+local mini2 = Instance.new("TextButton")
+
+-- Настройка основного ScreenGui
+main.Name = "main"
+main.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+main.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+main.ResetOnSpawn = false
+
+-- Настройка Frame
+Frame.Parent = main
+Frame.BackgroundColor3 = Color3.fromRGB(163, 255, 137)
+Frame.BorderColor3 = Color3.fromRGB(103, 221, 213)
+Frame.Position = UDim2.new(0.100320168, 0, 0.379746825, 0)
+Frame.Size = UDim2.new(0, 190, 0, 57)
+Frame.Active = true
+Frame.Draggable = true
+
+-- Кнопка UP
+up.Name = "up"
+up.Parent = Frame
+up.BackgroundColor3 = Color3.fromRGB(79, 255, 152)
+up.Size = UDim2.new(0, 44, 0, 28)
+up.Font = Enum.Font.SourceSans
+up.Text = "UP"
+up.TextColor3 = Color3.fromRGB(0, 0, 0)
+up.TextSize = 14.000
+
+-- Кнопка DOWN
+down.Name = "down"
+down.Parent = Frame
+down.BackgroundColor3 = Color3.fromRGB(215, 255, 121)
+down.Position = UDim2.new(0, 0, 0.491228074, 0)
+down.Size = UDim2.new(0, 44, 0, 28)
+down.Font = Enum.Font.SourceSans
+down.Text = "DOWN"
+down.TextColor3 = Color3.fromRGB(0, 0, 0)
+down.TextSize = 14.000
+
+-- Кнопка Fly
+onof.Name = "onof"
+onof.Parent = Frame
+onof.BackgroundColor3 = Color3.fromRGB(255, 249, 74)
+onof.Position = UDim2.new(0.702823281, 0, 0.491228074, 0)
+onof.Size = UDim2.new(0, 56, 0, 28)
+onof.Font = Enum.Font.SourceSans
+onof.Text = "fly"
+onof.TextColor3 = Color3.fromRGB(0, 0, 0)
+onof.TextSize = 14.000
+
+-- Заголовок
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.fromRGB(242, 60, 255)
+TextLabel.Position = UDim2.new(0.469327301, 0, 0, 0)
+TextLabel.Size = UDim2.new(0, 100, 0, 28)
+TextLabel.Font = Enum.Font.SourceSans
+TextLabel.Text = "FLY GUI V3"
+TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextScaled = true
+TextLabel.TextSize = 14.000
+TextLabel.TextWrapped = true
+
+-- Кнопка +
+plus.Name = "plus"
+plus.Parent = Frame
+plus.BackgroundColor3 = Color3.fromRGB(133, 145, 255)
+plus.Position = UDim2.new(0.231578946, 0, 0, 0)
+plus.Size = UDim2.new(0, 45, 0, 28)
+plus.Font = Enum.Font.SourceSans
+plus.Text = "+"
+plus.TextColor3 = Color3.fromRGB(0, 0, 0)
+plus.TextScaled = true
+plus.TextSize = 14.000
+plus.TextWrapped = true
+
+-- Отображение скорости
+speed.Name = "speed"
+speed.Parent = Frame
+speed.BackgroundColor3 = Color3.fromRGB(255, 85, 0)
+speed.Position = UDim2.new(0.468421042, 0, 0.491228074, 0)
+speed.Size = UDim2.new(0, 44, 0, 28)
+speed.Font = Enum.Font.SourceSans
+speed.Text = "1"
+speed.TextColor3 = Color3.fromRGB(0, 0, 0)
+speed.TextScaled = true
+speed.TextSize = 14.000
+speed.TextWrapped = true
+
+-- Кнопка -
+mine.Name = "mine"
+mine.Parent = Frame
+mine.BackgroundColor3 = Color3.fromRGB(123, 255, 247)
+mine.Position = UDim2.new(0.231578946, 0, 0.491228074, 0)
+mine.Size = UDim2.new(0, 45, 0, 29)
+mine.Font = Enum.Font.SourceSans
+mine.Text = "-"
+mine.TextColor3 = Color3.fromRGB(0, 0, 0)
+mine.TextScaled = true
+mine.TextSize = 14.000
+mine.TextWrapped = true
+
+-- Кнопка закрытия
+closebutton.Name = "Close"
+closebutton.Parent = Frame
+closebutton.BackgroundColor3 = Color3.fromRGB(225, 25, 0)
+closebutton.Font = Enum.Font.SourceSans
+closebutton.Size = UDim2.new(0, 45, 0, 28)
+closebutton.Text = "X"
+closebutton.TextSize = 30
+closebutton.Position = UDim2.new(0, 0, -1, 27)
+
+-- Кнопка сворачивания
+mini.Name = "minimize"
+mini.Parent = Frame
+mini.BackgroundColor3 = Color3.fromRGB(192, 150, 230)
+mini.Font = Enum.Font.SourceSans
+mini.Size = UDim2.new(0, 45, 0, 28)
+mini.Text = "-"
+mini.TextSize = 40
+mini.Position = UDim2.new(0, 44, -1, 27)
+
+-- Кнопка разворачивания
+mini2.Name = "minimize2"
+mini2.Parent = Frame
+mini2.BackgroundColor3 = Color3.fromRGB(192, 150, 230)
+mini2.Font = Enum.Font.SourceSans
+mini2.Size = UDim2.new(0, 45, 0, 28)
+mini2.Text = "+"
+mini2.TextSize = 40
+mini2.Position = UDim2.new(0, 44, -1, 57)
+mini2.Visible = false
+
+-- Переменные
+local speeds = 1
+local speaker = game:GetService("Players").LocalPlayer
+local nowe = false
+local tpwalking = false
+local flyConnection
+local upConnection, downConnection
+
+-- Функция очистки полёта
+local function cleanupFly()
+    if flyConnection then
+        flyConnection:Disconnect()
+        flyConnection = nil
+    end
+    tpwalking = false
+    
+    local character = speaker.Character
+    if character and character:FindFirstChildOfClass("Humanoid") then
+        local humanoid = character:FindFirstChildOfClass("Humanoid")
+        humanoid.PlatformStand = false
+        if character:FindFirstChild("Animate") then
+            character.Animate.Disabled = false
+        end
+        
+        -- Включаем все состояния обратно
+        for _, state in pairs({
+            Enum.HumanoidStateType.Climbing,
+            Enum.HumanoidStateType.FallingDown,
+            Enum.HumanoidStateType.Flying,
+            Enum.HumanoidStateType.Freefall,
+            Enum.HumanoidStateType.GettingUp,
+            Enum.HumanoidStateType.Jumping,
+            Enum.HumanoidStateType.Landed,
+            Enum.HumanoidStateType.Physics,
+            Enum.HumanoidStateType.PlatformStanding,
+            Enum.HumanoidStateType.Ragdoll,
+            Enum.HumanoidStateType.Running,
+            Enum.HumanoidStateType.RunningNoPhysics,
+            Enum.HumanoidStateType.Seated,
+            Enum.HumanoidStateType.StrafingNoPhysics,
+            Enum.HumanoidStateType.Swimming
+        }) do
+            humanoid:SetStateEnabled(state, true)
+        end
+    end
+end
+
+-- Функция создания BodyGyro и BodyVelocity
+local function createFlyBodies(part)
+    local bg = Instance.new("BodyGyro")
+    bg.P = 9e4
+    bg.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+    bg.cframe = part.CFrame
+    bg.Parent = part
+    
+    local bv = Instance.new("BodyVelocity")
+    bv.velocity = Vector3.new(0, 0.1, 0)
+    bv.maxForce = Vector3.new(9e9, 9e9, 9e9)
+    bv.Parent = part
+    
+    return bg, bv
+end
+
+-- Уведомление
+game:GetService("StarterGui"):SetCore("SendNotification", { 
+    Title = "FLY GUI V3";
+    Text = "BY XNEO | IMPROVED";
+    Icon = "rbxthumb://type=Asset&id=5107182114&w=150&h=150",
+    Duration = 5
+})
+
+-- Обработчик переключения полёта
+onof.MouseButton1Down:Connect(function()
+    local character = speaker.Character
+    if not character then return end
+    
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+    
+    if nowe then
+        -- Выключение полёта
+        nowe = false
+        onof.Text = "fly"
+        onof.BackgroundColor3 = Color3.fromRGB(255, 249, 74)
+        cleanupFly()
+        
+    else
+        -- Включение полёта
+        nowe = true
+        onof.Text = "stop"
+        onof.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+        
+        -- Отключаем анимации
+        local animate = character:FindFirstChild("Animate")
+        if animate then
+            animate.Disabled = true
+        end
+        
+        -- Отключаем все состояния
+        for _, state in pairs({
+            Enum.HumanoidStateType.Climbing,
+            Enum.HumanoidStateType.FallingDown,
+            Enum.HumanoidStateType.Flying,
+            Enum.HumanoidStateType.Freefall,
+            Enum.HumanoidStateType.GettingUp,
+            Enum.HumanoidStateType.Jumping,
+            Enum.HumanoidStateType.Landed,
+            Enum.HumanoidStateType.Physics,
+            Enum.HumanoidStateType.PlatformStanding,
+            Enum.HumanoidStateType.Ragdoll,
+            Enum.HumanoidStateType.Running,
+            Enum.HumanoidStateType.RunningNoPhysics,
+            Enum.HumanoidStateType.Seated,
+            Enum.HumanoidStateType.StrafingNoPhysics,
+            Enum.HumanoidStateType.Swimming
+        }) do
+            humanoid:SetStateEnabled(state, false)
+        end
+        
+        humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+        
+        -- Определяем часть тела для крепления
+        local part
+        if humanoid.RigType == Enum.HumanoidRigType.R6 then
+            part = character:FindFirstChild("Torso")
+        else
+            part = character:FindFirstChild("UpperTorso")
+        end
+        
+        if not part then
+            cleanupFly()
+            return
+        end
+        
+        -- Создаём физические тела
+        local bg, bv = createFlyBodies(part)
+        humanoid.PlatformStand = true
+        
+        -- Переменные управления
+        local ctrl = {f = 0, b = 0, l = 0, r = 0}
+        local lastctrl = {f = 0, b = 0, l = 0, r = 0}
+        local maxspeed = 50
+        local currentSpeed = 0
+        
+        -- Обработчик полёта
+        flyConnection = game:GetService("RunService").RenderStepped:Connect(function()
+            if not nowe then
+                cleanupFly()
+                return
+            end
+            
+            if not character or not character.Parent or humanoid.Health <= 0 then
+                cleanupFly()
+                return
+            end
+            
+            -- Управление скоростью
+            if ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0 then
+                currentSpeed = math.min(currentSpeed + 0.5 + (currentSpeed / maxspeed), maxspeed)
+                lastctrl = {f = ctrl.f, b = ctrl.b, l = ctrl.l, r = ctrl.r}
+            elseif currentSpeed > 0 then
+                currentSpeed = math.max(currentSpeed - 1, 0)
+            end
+            
+            -- Расчёт движения
+            if currentSpeed > 0 then
+                local camera = workspace.CurrentCamera
+                local lookVector = camera.CFrame.LookVector
+                local movementVector = Vector3.new(lastctrl.l + lastctrl.r, 0, lastctrl.f + lastctrl.b)
+                
+                bv.velocity = (lookVector * (lastctrl.f + lastctrl.b) + 
+                              (camera.CFrame * CFrame.new(movementVector.X, movementVector.Z * 0.2, 0)).p - 
+                              camera.CFrame.p) * currentSpeed
+                
+                bg.CFrame = camera.CFrame * CFrame.Angles(-math.rad((lastctrl.f + lastctrl.b) * 50 * currentSpeed / maxspeed), 0, 0)
+            else
+                bv.velocity = Vector3.new(0, 0, 0)
+            end
+        end)
+        
+        -- TP Walk
+        tpwalking = true
+        for i = 1, speeds do
+            spawn(function()
+                local hb = game:GetService("RunService").Heartbeat
+                while tpwalking and nowe do
+                    hb:Wait()
+                    local chr = speaker.Character
+                    local hum = chr and chr:FindFirstChildOfClass("Humanoid")
+                    if chr and hum and hum.Parent and hum.MoveDirection.Magnitude > 0 then
+                        chr:TranslateBy(hum.MoveDirection)
+                    end
+                end
+            end)
+        end
+    end
+end)
+
+-- Движение вверх
+up.MouseButton1Down:Connect(function()
+    upConnection = game:GetService("RunService").Stepped:Connect(function()
+        local character = speaker.Character
+        if character and character:FindFirstChild("HumanoidRootPart") then
+            character.HumanoidRootPart.CFrame = character.HumanoidRootPart.CFrame * CFrame.new(0, 1, 0)
+        end
+    end)
+end)
+
+up.MouseLeave:Connect(function()
+    if upConnection then
+        upConnection:Disconnect()
+        upConnection = nil
+    end
+end)
+
+up.MouseButton1Up:Connect(function()
+    if upConnection then
+        upConnection:Disconnect()
+        upConnection = nil
+    end
+end)
+
+-- Движение вниз
+down.MouseButton1Down:Connect(function()
+    downConnection = game:GetService("RunService").Stepped:Connect(function()
+        local character = speaker.Character
+        if character and character:FindFirstChild("HumanoidRootPart") then
+            character.HumanoidRootPart.CFrame = character.HumanoidRootPart.CFrame * CFrame.new(0, -1, 0)
+        end
+    end)
+end)
+
+down.MouseLeave:Connect(function()
+    if downConnection then
+        downConnection:Disconnect()
+        downConnection = nil
+    end
+end)
+
+down.MouseButton1Up:Connect(function()
+    if downConnection then
+        downConnection:Disconnect()
+        downConnection = nil
+    end
+end)
+
+-- Увеличение скорости
+plus.MouseButton1Down:Connect(function()
+    speeds = speeds + 1
+    speed.Text = tostring(speeds)
+    
+    if nowe then
+        tpwalking = false
+        wait(0.1)
+        tpwalking = true
+        for i = 1, speeds do
+            spawn(function()
+                local hb = game:GetService("RunService").Heartbeat
+                while tpwalking and nowe do
+                    hb:Wait()
+                    local chr = speaker.Character
+                    local hum = chr and chr:FindFirstChildOfClass("Humanoid")
+                    if chr and hum and hum.Parent and hum.MoveDirection.Magnitude > 0 then
+                        chr:TranslateBy(hum.MoveDirection)
+                    end
+                end
+            end)
+        end
+    end
+end)
+
+-- Уменьшение скорости
+mine.MouseButton1Down:Connect(function()
+    if speeds <= 1 then
+        speed.Text = "MIN 1"
+        wait(1)
+        speed.Text = tostring(speeds)
+    else
+        speeds = speeds - 1
+        speed.Text = tostring(speeds)
+        
+        if nowe then
+            tpwalking = false
+            wait(0.1)
+            tpwalking = true
+            for i = 1, speeds do
+                spawn(function()
+                    local hb = game:GetService("RunService").Heartbeat
+                    while tpwalking and nowe do
+                        hb:Wait()
+                        local chr = speaker.Character
+                        local hum = chr and chr:FindFirstChildOfClass("Humanoid")
+                        if chr and hum and hum.Parent and hum.MoveDirection.Magnitude > 0 then
+                            chr:TranslateBy(hum.MoveDirection)
+                        end
+                    end
+                end)
+            end
+        end
+    end
+end)
+
+-- Закрытие GUI
+closebutton.MouseButton1Click:Connect(function()
+    cleanupFly()
+    main:Destroy()
+end)
+
+-- Сворачивание GUI
+mini.MouseButton1Click:Connect(function()
+    up.Visible = false
+    down.Visible = false
+    onof.Visible = false
+    plus.Visible = false
+    speed.Visible = false
+    mine.Visible = false
+    mini.Visible = false
+    mini2.Visible = true
+    TextLabel.Visible = false
+    Frame.BackgroundTransparency = 1
+    closebutton.Position = UDim2.new(0, 0, -1, 57)
+end)
+
+-- Разворачивание GUI
+mini2.MouseButton1Click:Connect(function()
+    up.Visible = true
+    down.Visible = true
+    onof.Visible = true
+    plus.Visible = true
+    speed.Visible = true
+    mine.Visible = true
+    mini.Visible = true
+    mini2.Visible = false
+    TextLabel.Visible = true
+    Frame.BackgroundTransparency = 0
+    closebutton.Position = UDim2.new(0, 0, -1, 27)
+end)
+
+-- Обработчик перерождения персонажа
+game:GetService("Players").LocalPlayer.CharacterAdded:Connect(function(character)
+    wait(0.7)
+    cleanupFly()
+    nowe = false
+    onof.Text = "fly"
+    onof.BackgroundColor3 = Color3.fromRGB(255, 249, 74)
+    if character:FindFirstChildOfClass("Humanoid") then
+        character:FindFirstChildOfClass("Humanoid").PlatformStand = false
+    end
+    if character:FindFirstChild("Animate") then
+        character.Animate.Disabled = false
+    end
+end)
